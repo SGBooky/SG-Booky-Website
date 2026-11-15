@@ -1,0 +1,26 @@
+---
+const pathname = Astro.url.pathname.replace(/\/$/, '') || '/';
+
+const links = [
+	{ href: '/', label: 'Home' },
+	{ href: '/about', label: 'About' },
+	{ href: '/contact', label: 'Contact' }
+];
+---
+
+<nav class="mx-auto flex max-w-3xl gap-6 px-6 pt-8 text-sm text-slate-600" aria-label="Main">
+	{
+		links.map(({ href, label }) => (
+			<a
+				href={href}
+				class:list={[
+					'hover:text-slate-900',
+					pathname === href && 'font-medium text-slate-900'
+				]}
+				aria-current={pathname === href ? 'page' : undefined}
+			>
+				{label}
+			</a>
+		))
+	}
+</nav>

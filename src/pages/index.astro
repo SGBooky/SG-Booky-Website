@@ -1,13 +1,15 @@
 ---
 import BaseLayout from '../layouts/BaseLayout.astro';
+import SiteNav from '../components/SiteNav.astro';
 ---
 
 <BaseLayout>
-	<main class="mx-auto flex min-h-screen max-w-3xl flex-col justify-center px-6 py-16">
+	<SiteNav />
+	<main class="mx-auto flex min-h-[calc(100vh-4rem)] max-w-3xl flex-col justify-center px-6 py-16">
 		<p class="text-sm tracking-[0.2em] text-slate-500 uppercase">sg-booky.com</p>
-		<h1 class="mt-4 text-5xl font-semibold tracking-tight text-slate-900 sm:text-6xl">SG-Booky</h1>
+		<h1 class="mt-4 text-5xl font-semibold tracking-tight text-slate-900 sm:text-6xl">Ben Schlicting</h1>
 		<p class="mt-5 max-w-xl text-lg leading-relaxed text-slate-600">
-			A fast, static personal site built with Astro, TypeScript, and Tailwind.
+			Hey everyone I'm Ben Schlicting and this is my personal website!
 		</p>
 	</main>
 </BaseLayout>
