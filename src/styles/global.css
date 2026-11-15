@@ -4,18 +4,3 @@
 @theme {
 	--font-sans: 'DM Sans Variable', ui-sans-serif, system-ui, sans-serif;
 }
-
-html {
-	font-family: var(--font-sans);
-	text-rendering: optimizeLegibility;
-}
-
-body {
-	margin: 0;
-	min-height: 100vh;
-	background:
-		radial-gradient(1200px 600px at 10% -10%, #dcecff 0%, transparent 55%),
-		radial-gradient(900px 500px at 100% 0%, #e8fff4 0%, transparent 50%),
-		#f7fafc;
-	color: #102033;
-}

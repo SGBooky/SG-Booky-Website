@@ -13,7 +13,7 @@ const {
 ---
 
 <!doctype html>
-<html lang="en">
+<html lang="en" class="font-sans [text-rendering:optimizeLegibility]">
 	<head>
 		<meta charset="utf-8" />
 		<meta name="viewport" content="width=device-width, initial-scale=1" />
@@ -23,7 +23,9 @@ const {
 		<link rel="icon" href="/favicon.ico" />
 		<title>{title}</title>
 	</head>
-	<body class="antialiased">
+	<body
+		class="min-h-screen bg-[radial-gradient(1200px_600px_at_10%_-10%,#dcecff_0%,transparent_55%),radial-gradient(900px_500px_at_100%_0%,#e8fff4_0%,transparent_50%),#f7fafc] text-[#102033] antialiased"
+	>
 		<slot />
 	</body>
 </html>
