@@ -1,0 +1,237 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Socials icon cycle — preview</title>
+  <style>
+    :root {
+      --bg: #f4f4ed;
+      --ink: #1a1c16;
+      --muted: #6d6a61;
+      --line: #d7d7cf;
+    }
+
+    * { box-sizing: border-box; }
+
+    body {
+      margin: 0;
+      min-height: 100vh;
+      font-family: "Segoe UI", system-ui, sans-serif;
+      background: var(--bg);
+      color: var(--ink);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      padding: 36px 20px 56px;
+    }
+
+    h1 {
+      margin: 0 0 6px;
+      font-size: 1.1rem;
+      font-weight: 600;
+    }
+
+    .sub {
+      margin: 0 0 28px;
+      color: var(--muted);
+      font-size: 0.9rem;
+      text-align: center;
+      max-width: 520px;
+      line-height: 1.45;
+    }
+
+    .stage {
+      width: min(420px, 100%);
+      background: #f7f7f1;
+      border: 1px solid var(--line);
+      border-radius: 18px;
+      padding: 48px 24px 40px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 1.25rem;
+    }
+
+    .icon-cycle {
+      position: relative;
+      width: 3.5rem;
+      height: 3.5rem;
+    }
+
+    .slide {
+      position: absolute;
+      inset: 0;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      opacity: 0;
+      visibility: hidden;
+      transform: scale(0.92);
+      transition:
+        opacity 0.45s ease,
+        visibility 0.45s ease,
+        transform 0.45s ease;
+    }
+
+    .slide.is-active {
+      opacity: 1;
+      visibility: visible;
+      transform: scale(1);
+    }
+
+    .slide img {
+      width: 100%;
+      height: 100%;
+      object-fit: contain;
+      display: block;
+      pointer-events: none;
+      user-select: none;
+    }
+
+    .slide.is-csu img {
+      width: 92%;
+      height: 92%;
+    }
+
+    .title {
+      text-align: center;
+      line-height: 1.05;
+    }
+
+    .title .top {
+      display: block;
+      font-family: Georgia, "Times New Roman", serif;
+      font-size: 2.4rem;
+      font-weight: 400;
+      letter-spacing: -0.02em;
+    }
+
+    .title .bottom {
+      display: block;
+      font-size: 2.35rem;
+      font-weight: 800;
+      letter-spacing: -0.03em;
+      text-transform: none;
+    }
+
+    .controls {
+      margin-top: 28px;
+      width: min(420px, 100%);
+      display: grid;
+      gap: 12px;
+    }
+
+    label {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 12px;
+      font-size: 0.88rem;
+      color: var(--muted);
+    }
+
+    input[type="range"] {
+      width: 180px;
+    }
+
+    .meta {
+      font-variant-numeric: tabular-nums;
+      color: var(--ink);
+      font-weight: 600;
+    }
+
+    .note {
+      margin-top: 18px;
+      max-width: 420px;
+      color: var(--muted);
+      font-size: 0.82rem;
+      line-height: 1.45;
+      text-align: center;
+    }
+  </style>
+</head>
+<body>
+  <h1>Socials icon cycle — example</h1>
+  <p class="sub">
+    Live pace: controller → CSU → racket every 1.2s (same as original off-icons).
+  </p>
+
+  <div class="stage">
+    <div class="icon-cycle" data-icon-cycle>
+      <div class="slide is-active">
+        <img src="/images/icons/gaming-controller.png" alt="Gaming controller" />
+      </div>
+      <div class="slide is-csu">
+        <img src="/images/icons/csu-rams-head-taupe.png" alt="CSU" />
+      </div>
+      <div class="slide">
+        <img src="/images/icons/tennis-racket.png" alt="Tennis racket" />
+      </div>
+    </div>
+    <div class="title">
+      <span class="top">what’s up</span>
+      <span class="bottom">On Socials</span>
+    </div>
+  </div>
+
+  <div class="controls">
+    <label>
+      Hold time
+      <span>
+        <input id="hold" type="range" min="800" max="4000" step="100" value="1200" />
+        <span class="meta"><span id="holdVal">1200</span> ms</span>
+      </span>
+    </label>
+    <label>
+      Fade
+      <span>
+        <input id="fade" type="range" min="150" max="900" step="50" value="400" />
+        <span class="meta"><span id="fadeVal">400</span> ms</span>
+      </span>
+    </label>
+  </div>
+
+  <p class="note">
+    Open at <code>http://localhost:5173/preview/socials-icon-cycle.html</code> while the site is running.
+    Tell me if you want this pace (or a slider value) on the real Socials section.
+  </p>
+
+  <script>
+    (function () {
+      var root = document.querySelector("[data-icon-cycle]");
+      var slides = Array.prototype.slice.call(root.querySelectorAll(".slide"));
+      var holdInput = document.getElementById("hold");
+      var fadeInput = document.getElementById("fade");
+      var holdVal = document.getElementById("holdVal");
+      var fadeVal = document.getElementById("fadeVal");
+      var index = 0;
+      var timer = null;
+
+      function applyFade(ms) {
+        slides.forEach(function (slide) {
+          slide.style.transitionDuration = ms + "ms";
+        });
+      }
+
+      function tick() {
+        slides[index].classList.remove("is-active");
+        index = (index + 1) % slides.length;
+        slides[index].classList.add("is-active");
+      }
+
+      function restart() {
+        if (timer) clearInterval(timer);
+        holdVal.textContent = holdInput.value;
+        fadeVal.textContent = fadeInput.value;
+        applyFade(Number(fadeInput.value));
+        timer = setInterval(tick, Number(holdInput.value));
+      }
+
+      holdInput.addEventListener("input", restart);
+      fadeInput.addEventListener("input", restart);
+      restart();
+    })();
+  </script>
+</body>
+</html>

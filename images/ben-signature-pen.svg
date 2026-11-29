@@ -1,0 +1,32 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1512 740" width="100%" height="100%" fill="none"
+     data-length="3856.19" data-stroke="130.35">
+  <defs>
+    <filter id="penGlow" x="-50%" y="-50%" width="200%" height="200%">
+      <feGaussianBlur stdDeviation="4" result="blur"/>
+      <feMerge>
+        <feMergeNode in="blur"/>
+        <feMergeNode in="SourceGraphic"/>
+      </feMerge>
+    </filter>
+    <mask id="penMask" maskUnits="userSpaceOnUse" x="0" y="0" width="1512" height="740">
+      <rect width="1512" height="740" fill="#000"/>
+      <path id="penPath" fill="none" stroke="#fff" stroke-width="130.35"
+            stroke-linecap="round" stroke-linejoin="round"
+            stroke-dasharray="3856.19" stroke-dashoffset="3856.19"
+            d="M182.0,242.0L180.0,226.0L184.0,220.0L230.0,183.1L268.0,159.4L298.0,143.4L352.0,120.3L392.0,106.3L450.0,90.1L496.0,81.1L530.0,78.0L538.0,78.4L548.0,87.9L552.0,88.9L594.0,73.3L638.0,74.0L658.0,78.1L682.0,88.1L689.2,95.0L697.0,115.0L696.7,123.0L686.9,161.0L673.9,183.0L652.0,207.9L638.0,220.9L584.3,262.0L571.9,289.6L492.0,292.0L480.0,284.1L466.0,285.9L412.0,287.0L408.0,285.0L405.8,281.0L416.1,247.0L479.0,179.1L534.9,125.9L549.0,90.8L534.9,125.9L479.0,179.1L416.1,247.0L405.6,281.0L368.0,301.1L344.0,317.3L327.0,346.9L305.1,356.3L301.4,362.0L290.7,408.0L259.3,458.0L249.9,492.0L235.4,505.0L228.9,529.0L220.0,537.2L204.0,545.0L192.8,564.9L204.0,545.0L220.0,537.2L228.9,529.0L235.4,505.0L244.0,496.1L250.0,492.8L258.0,498.0L296.0,492.9L344.0,477.1L350.0,476.7L388.0,465.1L394.0,464.9L402.0,461.3L590.0,419.1L630.0,416.1L638.0,421.9L643.6,418.9L648.1,397.0L653.0,388.4L671.0,399.0L713.0,396.9L729.0,393.1L751.0,391.1L770.9,391.1L771.9,397.0L766.9,429.0L759.1,463.0L753.0,501.0L753.4,504.9L760.6,510.1L769.1,538.0L785.0,550.2L795.0,554.7L817.0,559.2L833.0,559.0L881.0,552.9L905.0,546.9L933.0,536.7L957.0,525.9L993.0,506.3L1029.0,498.0L1033.0,498.1L1041.0,503.6L1043.0,502.7L1085.0,466.0L1107.0,444.0L1119.0,442.9L1155.0,430.7L1227.0,368.1L1274.3,331.1L1296.0,316.4L1312.0,309.1L1356.0,298.0L1359.6,300.0L1359.7,302.0L1347.7,346.0L1341.7,360.0L1284.1,436.0L1259.0,474.0L1250.3,504.0L1243.4,539.9L1255.0,543.0L1311.0,530.2L1345.0,508.7L1388.0,475.9L1429.7,437.9L1444.0,422.0"/>
+    </mask>
+  </defs>
+  <!-- Drawing layer (pen mask) -->
+  <image class="sig-draw" href="/images/ben-signature-lime@4x.png" width="1512" height="740"
+         mask="url(#penMask)"/>
+  <!-- Final layer: exact signature (fades in at end so result is never clipped) -->
+  <image class="sig-final" href="/images/ben-signature-lime@4x.png" width="1512" height="740"
+         opacity="0"/>
+  <g id="penTip" opacity="0" filter="url(#penGlow)">
+    <circle r="34.35" fill="#d2ff00" fill-opacity="0.28"
+            cx="182.0" cy="242.0"/>
+    <circle r="22.16" fill="#d2ff00"
+            cx="182.0" cy="242.0"/>
+  </g>
+</svg>

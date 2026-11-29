@@ -1,0 +1,334 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Zayo 3D logo — preview (approve before site)</title>
+  <style>
+    :root {
+      --bg: #eceae4;
+      --panel: #f7f5ef;
+      --ink: #161616;
+      --muted: #6b6b64;
+      --line: #d4d0c6;
+      --orange: #f58220;
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      min-height: 100vh;
+      font-family: "Segoe UI", system-ui, sans-serif;
+      color: var(--ink);
+      background:
+        radial-gradient(900px 480px at 50% 0%, #fff 0%, var(--bg) 55%),
+        var(--bg);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      padding: 28px 20px 48px;
+    }
+    h1 {
+      margin: 0 0 6px;
+      font-size: 1.15rem;
+      font-weight: 600;
+    }
+    .sub {
+      margin: 0 0 22px;
+      color: var(--muted);
+      font-size: 0.9rem;
+      text-align: center;
+      max-width: 560px;
+      line-height: 1.45;
+    }
+    .row {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 16px;
+      width: min(960px, 100%);
+    }
+    @media (max-width: 720px) {
+      .row { grid-template-columns: 1fr; }
+    }
+    .card {
+      background: var(--panel);
+      border: 1px solid var(--line);
+      border-radius: 12px;
+      overflow: hidden;
+      display: flex;
+      flex-direction: column;
+    }
+    .card-label {
+      padding: 10px 14px;
+      font-size: 0.75rem;
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+      color: var(--muted);
+      border-bottom: 1px solid var(--line);
+    }
+    .ref {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      min-height: 280px;
+      padding: 28px;
+      background: #111;
+    }
+    .ref img {
+      width: min(100%, 420px);
+      height: auto;
+      display: block;
+    }
+    .stage-wrap {
+      /* Matches site is-1 hero panel proportions (~39.4 × 52 rem) */
+      width: 100%;
+      aspect-ratio: 39.375 / 52.0625;
+      max-height: 520px;
+      background:
+        url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='120' height='120'%3E%3Cpath d='M0 60 Q30 40 60 60 T120 60' fill='none' stroke='%23d8d4ca' stroke-width='1'/%3E%3C/svg%3E"),
+        #f3f1eb;
+      background-size: 120px 120px;
+      cursor: default;
+      touch-action: none;
+      overflow: visible;
+    }
+    .stage-wrap.is-fallback #zayo-logo-3d { display: none; }
+    #zayo-logo-3d {
+      width: 100%;
+      height: 100%;
+      display: block;
+      touch-action: none;
+    }
+    .fallback {
+      width: 100%;
+      height: 100%;
+      object-fit: contain;
+      padding: 24px;
+      display: none;
+    }
+    .stage-wrap.is-fallback .fallback { display: block; }
+    .hint {
+      margin-top: 18px;
+      color: var(--muted);
+      font-size: 0.85rem;
+      text-align: center;
+    }
+    .hint code {
+      font-size: 0.8rem;
+      background: #fff;
+      border: 1px solid var(--line);
+      padding: 2px 6px;
+      border-radius: 4px;
+    }
+    .swatch {
+      display: inline-block;
+      width: 0.7em;
+      height: 0.7em;
+      border-radius: 2px;
+      background: var(--orange);
+      vertical-align: middle;
+      margin-right: 4px;
+    }
+  </style>
+</head>
+<body>
+  <h1>Zayo 3D wordmark preview</h1>
+  <p class="sub">
+    Isolated from the portfolio. Cursor anywhere on screen tilts the logo
+    toward the pointer. Auto-fits inside the panel.
+  </p>
+
+  <div class="row">
+    <div class="card">
+      <div class="card-label">2D reference</div>
+      <div class="ref">
+        <img src="../images/zayo-wordmark.png" alt="Zayo wordmark flat reference" />
+      </div>
+    </div>
+    <div class="card">
+      <div class="card-label"><span class="swatch"></span> 3D interactable (site panel size)</div>
+      <div class="stage-wrap" id="stage">
+        <canvas id="zayo-logo-3d" width="800" height="572"></canvas>
+        <img class="fallback" src="../images/zayo-wordmark.png" alt="Zayo fallback" />
+      </div>
+    </div>
+  </div>
+
+  <p class="hint">
+    Serve from repo root: <code>python -m http.server 8765</code>
+    then open <code>/preview/zayo-logo-3d.html</code>
+  </p>
+
+  <script type="importmap">
+    {
+      "imports": {
+        "three": "https://cdn.jsdelivr.net/npm/three@0.170.0/build/three.module.js",
+        "three/addons/": "https://cdn.jsdelivr.net/npm/three@0.170.0/examples/jsm/"
+      }
+    }
+  </script>
+  <script type="module">
+    import * as THREE from "three";
+    import { SVGLoader } from "three/addons/loaders/SVGLoader.js";
+
+    const ZAYO_ORANGE = 0xf58220;
+    const SVG_URL = "../images/zayo-wordmark.svg";
+    const FIT_PADDING = 0.72;
+    const MAX_TILT_X = 0.45;
+    const MAX_TILT_Y = 0.7;
+    const MAX_NUDGE = 1.2;
+    const stage = document.getElementById("stage");
+    const canvas = document.getElementById("zayo-logo-3d");
+
+    function showFallback() {
+      stage.classList.add("is-fallback");
+    }
+
+    function prefersReducedMotion() {
+      return window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+    }
+
+    function centerOnOrigin(object) {
+      object.updateMatrixWorld(true);
+      const box = new THREE.Box3().setFromObject(object);
+      const center = box.getCenter(new THREE.Vector3());
+      object.position.x -= center.x;
+      object.position.y -= center.y;
+      object.position.z -= center.z;
+    }
+
+    function buildLogoGroup(svgText) {
+      const data = new SVGLoader().parse(svgText);
+      const group = new THREE.Group();
+      const material = new THREE.MeshStandardMaterial({
+        color: ZAYO_ORANGE,
+        roughness: 0.55,
+        metalness: 0.12,
+        side: THREE.DoubleSide,
+      });
+      const extrudeSettings = {
+        depth: 28,
+        bevelEnabled: true,
+        bevelThickness: 1.8,
+        bevelSize: 1.1,
+        bevelSegments: 2,
+        curveSegments: 8,
+      };
+      for (const path of data.paths) {
+        for (const shape of SVGLoader.createShapes(path)) {
+          group.add(new THREE.Mesh(new THREE.ExtrudeGeometry(shape, extrudeSettings), material));
+        }
+      }
+      group.scale.set(0.01, -0.01, 0.01);
+      centerOnOrigin(group);
+      return group;
+    }
+
+    function fitToView(logo, camera) {
+      logo.scale.set(0.01, -0.01, 0.01);
+      logo.position.set(0, 0, 0);
+      centerOnOrigin(logo);
+      logo.updateMatrixWorld(true);
+      const box = new THREE.Box3().setFromObject(logo);
+      const size = box.getSize(new THREE.Vector3());
+      if (size.x < 1e-6 || size.y < 1e-6) return;
+      const dist = Math.abs(camera.position.z);
+      const vFov = THREE.MathUtils.degToRad(camera.fov);
+      const viewH = 2 * Math.tan(vFov / 2) * dist;
+      const viewW = viewH * camera.aspect;
+      const s = Math.min((viewW * FIT_PADDING) / size.x, (viewH * FIT_PADDING) / size.y);
+      logo.scale.multiplyScalar(s);
+      centerOnOrigin(logo);
+    }
+
+    async function main() {
+      if (prefersReducedMotion()) {
+        showFallback();
+        return;
+      }
+
+      let renderer;
+      try {
+        renderer = new THREE.WebGLRenderer({
+          canvas,
+          antialias: true,
+          alpha: true,
+          powerPreference: "low-power",
+        });
+      } catch {
+        showFallback();
+        return;
+      }
+
+      renderer.setClearColor(0x000000, 0);
+      renderer.setPixelRatio(Math.min(devicePixelRatio || 1, 2));
+      renderer.outputColorSpace = THREE.SRGBColorSpace;
+
+      const scene = new THREE.Scene();
+      const camera = new THREE.PerspectiveCamera(32, 1, 0.1, 200);
+      camera.position.set(0, 0, 40);
+
+      const key = new THREE.DirectionalLight(0xffffff, 1.35);
+      key.position.set(6, 8, 12);
+      scene.add(key);
+      const fill = new THREE.DirectionalLight(0xffe0c0, 0.35);
+      fill.position.set(-8, -2, 6);
+      scene.add(fill);
+      scene.add(new THREE.AmbientLight(0xffffff, 0.45));
+
+      const anchor = new THREE.Group();
+      scene.add(anchor);
+
+      let logo;
+      try {
+        const res = await fetch(SVG_URL);
+        if (!res.ok) throw new Error("svg fetch failed");
+        logo = buildLogoGroup(await res.text());
+        anchor.add(logo);
+      } catch (err) {
+        console.warn(err);
+        showFallback();
+        return;
+      }
+
+      const spin = { x: 0, y: 0 };
+      const nudge = { x: 0, y: 0 };
+
+      function resize() {
+        const w = Math.max(1, stage.clientWidth);
+        const h = Math.max(1, stage.clientHeight);
+        renderer.setSize(w, h, false);
+        camera.aspect = w / h;
+        camera.updateProjectionMatrix();
+        fitToView(logo, camera);
+      }
+
+      function tick() {
+        anchor.rotation.x += (spin.x - anchor.rotation.x) * 0.12;
+        anchor.rotation.y += (spin.y - anchor.rotation.y) * 0.12;
+        anchor.position.x += (nudge.x - anchor.position.x) * 0.12;
+        anchor.position.y += (nudge.y - anchor.position.y) * 0.12;
+        renderer.render(scene, camera);
+        requestAnimationFrame(tick);
+      }
+
+      window.addEventListener("pointermove", (e) => {
+        const rect = canvas.getBoundingClientRect();
+        const cx = rect.left + rect.width / 2;
+        const cy = rect.top + rect.height / 2;
+        const nx = Math.max(-1, Math.min(1, (e.clientX - cx) / (window.innerWidth * 0.45)));
+        const ny = Math.max(-1, Math.min(1, (e.clientY - cy) / (window.innerHeight * 0.45)));
+        spin.y = nx * MAX_TILT_Y;
+        spin.x = -ny * MAX_TILT_X;
+        nudge.x = nx * MAX_NUDGE;
+        nudge.y = -ny * MAX_NUDGE;
+      }, { passive: true });
+
+      new ResizeObserver(resize).observe(stage);
+      resize();
+      requestAnimationFrame(tick);
+    }
+
+    main();
+  </script>
+</body>
+</html>
