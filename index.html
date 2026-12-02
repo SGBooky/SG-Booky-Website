@@ -13,7 +13,7 @@
   <meta
     content="Personal site for Ben Schlicting — software engineering at Zayo and Chattie, CSU computer science, projects on github.com/SGBooky, and life off the keyboard."
     property="og:description" />
-  <meta content="https://sg-booky.com/images/og-ben-schlicting.jpg?v=20260301" property="og:image" />
+  <meta content="https://sg-booky.com/images/og-ben-schlicting.jpg?v=blue2" property="og:image" />
   <meta content="1200" property="og:image:width" />
   <meta content="630" property="og:image:height" />
   <meta content="Ben Schlicting signature — Software · Build · Break · sg-booky.com" property="og:image:alt" />
@@ -23,7 +23,7 @@
   <meta
     content="Personal site for Ben Schlicting — software engineering at Zayo and Chattie, CSU computer science, projects on github.com/SGBooky, and life off the keyboard."
     property="twitter:description" />
-  <meta content="https://sg-booky.com/images/og-ben-schlicting.jpg?v=20260301" property="twitter:image" />
+  <meta content="https://sg-booky.com/images/og-ben-schlicting.jpg?v=blue2" property="twitter:image" />
   <meta content="Ben Schlicting signature — Software · Build · Break · sg-booky.com" property="twitter:image:alt" />
   <meta property="og:type" content="website" />
   <meta content="summary_large_image" name="twitter:card" />
@@ -87,7 +87,7 @@
   <!--
 <script type="text/javascript">
 var _iub = _iub || [];
-_iub.csConfiguration = {"lang":"en","preferenceCookie":{"expireAfter":180},"siteId":2095750,"cookiePolicyId":76795150, "banner":{ "acceptButtonCaptionColor":"#101400","acceptButtonColor":"#d2ff00","acceptButtonDisplay":true,"backgroundColor":"#101400","closeButtonRejects":true,"customizeButtonCaptionColor":"white","customizeButtonColor":"#101400","customizeButtonDisplay":true,"position":"float-top-center","textColor":"white" }};
+_iub.csConfiguration = {"lang":"en","preferenceCookie":{"expireAfter":180},"siteId":2095750,"cookiePolicyId":76795150, "banner":{ "acceptButtonCaptionColor":"#111112","acceptButtonColor":"#3db4ff","acceptButtonDisplay":true,"backgroundColor":"#111112","closeButtonRejects":true,"customizeButtonCaptionColor":"white","customizeButtonColor":"#111112","customizeButtonDisplay":true,"position":"float-top-center","textColor":"white" }};
 </script>
 <script type="text/javascript" src="//cs.iubenda.com/sync/2095750.js"></script>
 <script type="text/javascript" src="//cdn.iubenda.com/cs/iubenda_cs.js" charset="UTF-8" async></script>
@@ -101,6 +101,31 @@ _iub.csConfiguration = {"lang":"en","preferenceCookie":{"expireAfter":180},"site
     .transition-w {
       display: flex;
       pointer-events: none;
+    }
+
+    /* Splash + loading pill match electric blue accent */
+    /* Pill matches splash (transparent); keep black loading text */
+    .transition-btn .btn-w {
+      background-color: transparent !important;
+      border-color: transparent !important;
+      color: #111112 !important;
+    }
+
+    /*
+      Rive art is authored in lime. Do NOT byte-patch .riv files (corrupts runtime).
+      Hue-shift lime (#D2FF00, ~72deg) toward electric blue (~204deg) = +132deg.
+    */
+    .transition-rive canvas[data-rive-primary],
+    canvas[data-rive-nav-hamburger],
+    canvas[data-rive-object],
+    canvas[data-rive-mob-landscape],
+    .nav-rive-w canvas,
+    .btn-rive-w canvas {
+      filter: hue-rotate(132deg) saturate(1.08);
+    }
+
+    .nav-ham {
+      background-color: var(--color--lime);
     }
   </style>
 
@@ -1442,7 +1467,7 @@ _iub.csConfiguration = {"lang":"en","preferenceCookie":{"expireAfter":180},"site
         .skills-marquee-label {
           padding-left: calc(var(--gap) * 2);
           padding-bottom: 0.75rem;
-          color: var(--color--dark-green-tint-1, #1a1f00);
+          color: var(--color--dark-green-tint-1, #121820);
           opacity: 0.55;
         }
 
@@ -1765,7 +1790,7 @@ _iub.csConfiguration = {"lang":"en","preferenceCookie":{"expireAfter":180},"site
           font-weight: 700;
           letter-spacing: -0.04em;
           line-height: 1.1;
-          color: #282C20;
+          color: #1e2a3c;
           white-space: nowrap;
           display: inline-block;
         ">
@@ -2045,8 +2070,8 @@ _iub.csConfiguration = {"lang":"en","preferenceCookie":{"expireAfter":180},"site
                     <div class="marquee-adv-top-layout">
                       <div class="marquee-signature-w">
                         <div data-wf--c-home-hero-icon--variant="ln4" class="home-hero-logo-wrap"><img
-                            src="/images/ben-signature-lime@4x.png" loading="eager" data-hero-anim="img"
-                            alt="Ben&#x27;s signature in lime color"
+                            src="/images/ben-signature-lime@4x.png?v=blue2" loading="eager" data-hero-anim="img"
+                            alt="Ben&#x27;s signature"
                             class="image is-home-marquee-sig-img w-variant-88b83061-c887-c094-eb94-cbb8cabca5e0 is-1" />
                         </div>
                       </div>
@@ -2128,8 +2153,8 @@ _iub.csConfiguration = {"lang":"en","preferenceCookie":{"expireAfter":180},"site
                                 class="span-green-off-white-1">Stardrop</span>! Your mind is filled with thoughts of
                               <span class="span-green-off-white-1">Kat</span>.
                             </div>
-                            <div class="horizontal-rive-placeholder"><img src="/images/ben-signature-lime@4x.png"
-                                loading="lazy" alt="Ben&#x27;s signature in lime color" class="image" /></div>
+                            <div class="horizontal-rive-placeholder"><img src="/images/ben-signature-lime@4x.png?v=blue2"
+                                loading="lazy" alt="Ben&#x27;s signature" class="image" /></div>
                           </div>
                         </div>
                       </div>
@@ -2169,8 +2194,8 @@ _iub.csConfiguration = {"lang":"en","preferenceCookie":{"expireAfter":180},"site
                               <div split-text="lines" class="horizontal-item-text">Nothing is guaranteed except
                                 <span class="span-green-off-white-1">death</span> — Ben Franklin
                               </div>
-                              <div class="horizontal-rive-placeholder"><img src="/images/ben-signature-lime@4x.png"
-                                  loading="lazy" alt="Ben&#x27;s signature in lime color" class="image" /></div>
+                              <div class="horizontal-rive-placeholder"><img src="/images/ben-signature-lime@4x.png?v=blue2"
+                                  loading="lazy" alt="Ben&#x27;s signature" class="image" /></div>
                             </div>
                           </div>
                         </div>
@@ -2265,7 +2290,7 @@ _iub.csConfiguration = {"lang":"en","preferenceCookie":{"expireAfter":180},"site
                       <div class="otot-home-text-w is-build-break">
                         <h2 data-anim-high="right, dark-green-tint-1" split-text="lines"
                           class="text-impact-reg-brier otot-headline">BUILD</h2>
-                        <img class="otot-home-text-brush" src="/images/build-lime-brush.png" alt=""
+                        <img class="otot-home-text-brush" src="/images/build-lime-brush.png?v=blue2" alt=""
                           aria-hidden="true" />
                       </div>
                       <div class="otot-home-p-w">
@@ -2379,9 +2404,9 @@ _iub.csConfiguration = {"lang":"en","preferenceCookie":{"expireAfter":180},"site
                             loading="lazy" sizes="100vw"
                             srcset="https://cdn.prod.website-files.com/67b5a02dc5d338960b17a7e9/67e41c00f127bc68e2462635_ln4-2-helm-mask-extender-grey-fade-p-500.png 500w, https://cdn.prod.website-files.com/67b5a02dc5d338960b17a7e9/67e41c00f127bc68e2462635_ln4-2-helm-mask-extender-grey-fade.png 669w"
                             alt="" class="helmet-grid-extender-img" /><img
-                            src="https://cdn.prod.website-files.com/67b5a02dc5d338960b17a7e9/67e41235ad69136bdc861b67_ln4-2-helm-mask-extender-lime-fade.png"
+                            src="/images/helm-mask-extender-blue-fade.png"
                             loading="lazy" sizes="100vw"
-                            srcset="https://cdn.prod.website-files.com/67b5a02dc5d338960b17a7e9/67e41235ad69136bdc861b67_ln4-2-helm-mask-extender-lime-fade-p-500.png 500w, https://cdn.prod.website-files.com/67b5a02dc5d338960b17a7e9/67e41235ad69136bdc861b67_ln4-2-helm-mask-extender-lime-fade.png 669w"
+                            srcset="/images/helm-mask-extender-blue-fade.png 500w, /images/helm-mask-extender-blue-fade.png 669w"
                             alt="" class="helmet-grid-extender-img is-overlay" /></div>
                       </div>
                     </div>
@@ -2432,9 +2457,9 @@ _iub.csConfiguration = {"lang":"en","preferenceCookie":{"expireAfter":180},"site
                             loading="lazy" sizes="100vw"
                             srcset="https://cdn.prod.website-files.com/67b5a02dc5d338960b17a7e9/67e41c00f127bc68e2462635_ln4-2-helm-mask-extender-grey-fade-p-500.png 500w, https://cdn.prod.website-files.com/67b5a02dc5d338960b17a7e9/67e41c00f127bc68e2462635_ln4-2-helm-mask-extender-grey-fade.png 669w"
                             alt="" class="helmet-grid-extender-img" /><img
-                            src="https://cdn.prod.website-files.com/67b5a02dc5d338960b17a7e9/67e41235ad69136bdc861b67_ln4-2-helm-mask-extender-lime-fade.png"
+                            src="/images/helm-mask-extender-blue-fade.png"
                             loading="lazy" sizes="100vw"
-                            srcset="https://cdn.prod.website-files.com/67b5a02dc5d338960b17a7e9/67e41235ad69136bdc861b67_ln4-2-helm-mask-extender-lime-fade-p-500.png 500w, https://cdn.prod.website-files.com/67b5a02dc5d338960b17a7e9/67e41235ad69136bdc861b67_ln4-2-helm-mask-extender-lime-fade.png 669w"
+                            srcset="/images/helm-mask-extender-blue-fade.png 500w, /images/helm-mask-extender-blue-fade.png 669w"
                             alt="" class="helmet-grid-extender-img is-overlay" /></div>
                       </div>
                     </div>
@@ -2485,9 +2510,9 @@ _iub.csConfiguration = {"lang":"en","preferenceCookie":{"expireAfter":180},"site
                             loading="lazy" sizes="100vw"
                             srcset="https://cdn.prod.website-files.com/67b5a02dc5d338960b17a7e9/67e41c00f127bc68e2462635_ln4-2-helm-mask-extender-grey-fade-p-500.png 500w, https://cdn.prod.website-files.com/67b5a02dc5d338960b17a7e9/67e41c00f127bc68e2462635_ln4-2-helm-mask-extender-grey-fade.png 669w"
                             alt="" class="helmet-grid-extender-img" /><img
-                            src="https://cdn.prod.website-files.com/67b5a02dc5d338960b17a7e9/67e41235ad69136bdc861b67_ln4-2-helm-mask-extender-lime-fade.png"
+                            src="/images/helm-mask-extender-blue-fade.png"
                             loading="lazy" sizes="100vw"
-                            srcset="https://cdn.prod.website-files.com/67b5a02dc5d338960b17a7e9/67e41235ad69136bdc861b67_ln4-2-helm-mask-extender-lime-fade-p-500.png 500w, https://cdn.prod.website-files.com/67b5a02dc5d338960b17a7e9/67e41235ad69136bdc861b67_ln4-2-helm-mask-extender-lime-fade.png 669w"
+                            srcset="/images/helm-mask-extender-blue-fade.png 500w, /images/helm-mask-extender-blue-fade.png 669w"
                             alt="" class="helmet-grid-extender-img is-overlay" /></div>
                       </div>
                     </div>
@@ -2538,9 +2563,9 @@ _iub.csConfiguration = {"lang":"en","preferenceCookie":{"expireAfter":180},"site
                             loading="lazy" sizes="100vw"
                             srcset="https://cdn.prod.website-files.com/67b5a02dc5d338960b17a7e9/67e41c00f127bc68e2462635_ln4-2-helm-mask-extender-grey-fade-p-500.png 500w, https://cdn.prod.website-files.com/67b5a02dc5d338960b17a7e9/67e41c00f127bc68e2462635_ln4-2-helm-mask-extender-grey-fade.png 669w"
                             alt="" class="helmet-grid-extender-img" /><img
-                            src="https://cdn.prod.website-files.com/67b5a02dc5d338960b17a7e9/67e41235ad69136bdc861b67_ln4-2-helm-mask-extender-lime-fade.png"
+                            src="/images/helm-mask-extender-blue-fade.png"
                             loading="lazy" sizes="100vw"
-                            srcset="https://cdn.prod.website-files.com/67b5a02dc5d338960b17a7e9/67e41235ad69136bdc861b67_ln4-2-helm-mask-extender-lime-fade-p-500.png 500w, https://cdn.prod.website-files.com/67b5a02dc5d338960b17a7e9/67e41235ad69136bdc861b67_ln4-2-helm-mask-extender-lime-fade.png 669w"
+                            srcset="/images/helm-mask-extender-blue-fade.png 500w, /images/helm-mask-extender-blue-fade.png 669w"
                             alt="" class="helmet-grid-extender-img is-overlay" /></div>
                       </div>
                     </div>
@@ -2591,9 +2616,9 @@ _iub.csConfiguration = {"lang":"en","preferenceCookie":{"expireAfter":180},"site
                             loading="lazy" sizes="100vw"
                             srcset="https://cdn.prod.website-files.com/67b5a02dc5d338960b17a7e9/67e41c00f127bc68e2462635_ln4-2-helm-mask-extender-grey-fade-p-500.png 500w, https://cdn.prod.website-files.com/67b5a02dc5d338960b17a7e9/67e41c00f127bc68e2462635_ln4-2-helm-mask-extender-grey-fade.png 669w"
                             alt="" class="helmet-grid-extender-img" /><img
-                            src="https://cdn.prod.website-files.com/67b5a02dc5d338960b17a7e9/67e41235ad69136bdc861b67_ln4-2-helm-mask-extender-lime-fade.png"
+                            src="/images/helm-mask-extender-blue-fade.png"
                             loading="lazy" sizes="100vw"
-                            srcset="https://cdn.prod.website-files.com/67b5a02dc5d338960b17a7e9/67e41235ad69136bdc861b67_ln4-2-helm-mask-extender-lime-fade-p-500.png 500w, https://cdn.prod.website-files.com/67b5a02dc5d338960b17a7e9/67e41235ad69136bdc861b67_ln4-2-helm-mask-extender-lime-fade.png 669w"
+                            srcset="/images/helm-mask-extender-blue-fade.png 500w, /images/helm-mask-extender-blue-fade.png 669w"
                             alt="" class="helmet-grid-extender-img is-overlay" /></div>
                       </div>
                     </div>
@@ -2644,9 +2669,9 @@ _iub.csConfiguration = {"lang":"en","preferenceCookie":{"expireAfter":180},"site
                             loading="lazy" sizes="100vw"
                             srcset="https://cdn.prod.website-files.com/67b5a02dc5d338960b17a7e9/67e41c00f127bc68e2462635_ln4-2-helm-mask-extender-grey-fade-p-500.png 500w, https://cdn.prod.website-files.com/67b5a02dc5d338960b17a7e9/67e41c00f127bc68e2462635_ln4-2-helm-mask-extender-grey-fade.png 669w"
                             alt="" class="helmet-grid-extender-img" /><img
-                            src="https://cdn.prod.website-files.com/67b5a02dc5d338960b17a7e9/67e41235ad69136bdc861b67_ln4-2-helm-mask-extender-lime-fade.png"
+                            src="/images/helm-mask-extender-blue-fade.png"
                             loading="lazy" sizes="100vw"
-                            srcset="https://cdn.prod.website-files.com/67b5a02dc5d338960b17a7e9/67e41235ad69136bdc861b67_ln4-2-helm-mask-extender-lime-fade-p-500.png 500w, https://cdn.prod.website-files.com/67b5a02dc5d338960b17a7e9/67e41235ad69136bdc861b67_ln4-2-helm-mask-extender-lime-fade.png 669w"
+                            srcset="/images/helm-mask-extender-blue-fade.png 500w, /images/helm-mask-extender-blue-fade.png 669w"
                             alt="" class="helmet-grid-extender-img is-overlay" /></div>
                       </div>
                     </div>
@@ -2697,9 +2722,9 @@ _iub.csConfiguration = {"lang":"en","preferenceCookie":{"expireAfter":180},"site
                             loading="lazy" sizes="100vw"
                             srcset="https://cdn.prod.website-files.com/67b5a02dc5d338960b17a7e9/67e41c00f127bc68e2462635_ln4-2-helm-mask-extender-grey-fade-p-500.png 500w, https://cdn.prod.website-files.com/67b5a02dc5d338960b17a7e9/67e41c00f127bc68e2462635_ln4-2-helm-mask-extender-grey-fade.png 669w"
                             alt="" class="helmet-grid-extender-img" /><img
-                            src="https://cdn.prod.website-files.com/67b5a02dc5d338960b17a7e9/67e41235ad69136bdc861b67_ln4-2-helm-mask-extender-lime-fade.png"
+                            src="/images/helm-mask-extender-blue-fade.png"
                             loading="lazy" sizes="100vw"
-                            srcset="https://cdn.prod.website-files.com/67b5a02dc5d338960b17a7e9/67e41235ad69136bdc861b67_ln4-2-helm-mask-extender-lime-fade-p-500.png 500w, https://cdn.prod.website-files.com/67b5a02dc5d338960b17a7e9/67e41235ad69136bdc861b67_ln4-2-helm-mask-extender-lime-fade.png 669w"
+                            srcset="/images/helm-mask-extender-blue-fade.png 500w, /images/helm-mask-extender-blue-fade.png 669w"
                             alt="" class="helmet-grid-extender-img is-overlay" /></div>
                       </div>
                     </div>
@@ -2750,9 +2775,9 @@ _iub.csConfiguration = {"lang":"en","preferenceCookie":{"expireAfter":180},"site
                             loading="lazy" sizes="100vw"
                             srcset="https://cdn.prod.website-files.com/67b5a02dc5d338960b17a7e9/67e41c00f127bc68e2462635_ln4-2-helm-mask-extender-grey-fade-p-500.png 500w, https://cdn.prod.website-files.com/67b5a02dc5d338960b17a7e9/67e41c00f127bc68e2462635_ln4-2-helm-mask-extender-grey-fade.png 669w"
                             alt="" class="helmet-grid-extender-img" /><img
-                            src="https://cdn.prod.website-files.com/67b5a02dc5d338960b17a7e9/67e41235ad69136bdc861b67_ln4-2-helm-mask-extender-lime-fade.png"
+                            src="/images/helm-mask-extender-blue-fade.png"
                             loading="lazy" sizes="100vw"
-                            srcset="https://cdn.prod.website-files.com/67b5a02dc5d338960b17a7e9/67e41235ad69136bdc861b67_ln4-2-helm-mask-extender-lime-fade-p-500.png 500w, https://cdn.prod.website-files.com/67b5a02dc5d338960b17a7e9/67e41235ad69136bdc861b67_ln4-2-helm-mask-extender-lime-fade.png 669w"
+                            srcset="/images/helm-mask-extender-blue-fade.png 500w, /images/helm-mask-extender-blue-fade.png 669w"
                             alt="" class="helmet-grid-extender-img is-overlay" /></div>
                       </div>
                     </div>
@@ -2803,9 +2828,9 @@ _iub.csConfiguration = {"lang":"en","preferenceCookie":{"expireAfter":180},"site
                             loading="lazy" sizes="100vw"
                             srcset="https://cdn.prod.website-files.com/67b5a02dc5d338960b17a7e9/67e41c00f127bc68e2462635_ln4-2-helm-mask-extender-grey-fade-p-500.png 500w, https://cdn.prod.website-files.com/67b5a02dc5d338960b17a7e9/67e41c00f127bc68e2462635_ln4-2-helm-mask-extender-grey-fade.png 669w"
                             alt="" class="helmet-grid-extender-img" /><img
-                            src="https://cdn.prod.website-files.com/67b5a02dc5d338960b17a7e9/67e41235ad69136bdc861b67_ln4-2-helm-mask-extender-lime-fade.png"
+                            src="/images/helm-mask-extender-blue-fade.png"
                             loading="lazy" sizes="100vw"
-                            srcset="https://cdn.prod.website-files.com/67b5a02dc5d338960b17a7e9/67e41235ad69136bdc861b67_ln4-2-helm-mask-extender-lime-fade-p-500.png 500w, https://cdn.prod.website-files.com/67b5a02dc5d338960b17a7e9/67e41235ad69136bdc861b67_ln4-2-helm-mask-extender-lime-fade.png 669w"
+                            srcset="/images/helm-mask-extender-blue-fade.png 500w, /images/helm-mask-extender-blue-fade.png 669w"
                             alt="" class="helmet-grid-extender-img is-overlay" /></div>
                       </div>
                     </div>
@@ -2856,9 +2881,9 @@ _iub.csConfiguration = {"lang":"en","preferenceCookie":{"expireAfter":180},"site
                             loading="lazy" sizes="100vw"
                             srcset="https://cdn.prod.website-files.com/67b5a02dc5d338960b17a7e9/67e41c00f127bc68e2462635_ln4-2-helm-mask-extender-grey-fade-p-500.png 500w, https://cdn.prod.website-files.com/67b5a02dc5d338960b17a7e9/67e41c00f127bc68e2462635_ln4-2-helm-mask-extender-grey-fade.png 669w"
                             alt="" class="helmet-grid-extender-img" /><img
-                            src="https://cdn.prod.website-files.com/67b5a02dc5d338960b17a7e9/67e41235ad69136bdc861b67_ln4-2-helm-mask-extender-lime-fade.png"
+                            src="/images/helm-mask-extender-blue-fade.png"
                             loading="lazy" sizes="100vw"
-                            srcset="https://cdn.prod.website-files.com/67b5a02dc5d338960b17a7e9/67e41235ad69136bdc861b67_ln4-2-helm-mask-extender-lime-fade-p-500.png 500w, https://cdn.prod.website-files.com/67b5a02dc5d338960b17a7e9/67e41235ad69136bdc861b67_ln4-2-helm-mask-extender-lime-fade.png 669w"
+                            srcset="/images/helm-mask-extender-blue-fade.png 500w, /images/helm-mask-extender-blue-fade.png 669w"
                             alt="" class="helmet-grid-extender-img is-overlay" /></div>
                       </div>
                     </div>
@@ -2909,9 +2934,9 @@ _iub.csConfiguration = {"lang":"en","preferenceCookie":{"expireAfter":180},"site
                             loading="lazy" sizes="100vw"
                             srcset="https://cdn.prod.website-files.com/67b5a02dc5d338960b17a7e9/67e41c00f127bc68e2462635_ln4-2-helm-mask-extender-grey-fade-p-500.png 500w, https://cdn.prod.website-files.com/67b5a02dc5d338960b17a7e9/67e41c00f127bc68e2462635_ln4-2-helm-mask-extender-grey-fade.png 669w"
                             alt="" class="helmet-grid-extender-img" /><img
-                            src="https://cdn.prod.website-files.com/67b5a02dc5d338960b17a7e9/67e41235ad69136bdc861b67_ln4-2-helm-mask-extender-lime-fade.png"
+                            src="/images/helm-mask-extender-blue-fade.png"
                             loading="lazy" sizes="100vw"
-                            srcset="https://cdn.prod.website-files.com/67b5a02dc5d338960b17a7e9/67e41235ad69136bdc861b67_ln4-2-helm-mask-extender-lime-fade-p-500.png 500w, https://cdn.prod.website-files.com/67b5a02dc5d338960b17a7e9/67e41235ad69136bdc861b67_ln4-2-helm-mask-extender-lime-fade.png 669w"
+                            srcset="/images/helm-mask-extender-blue-fade.png 500w, /images/helm-mask-extender-blue-fade.png 669w"
                             alt="" class="helmet-grid-extender-img is-overlay" /></div>
                       </div>
                     </div>
@@ -2962,9 +2987,9 @@ _iub.csConfiguration = {"lang":"en","preferenceCookie":{"expireAfter":180},"site
                             loading="lazy" sizes="100vw"
                             srcset="https://cdn.prod.website-files.com/67b5a02dc5d338960b17a7e9/67e41c00f127bc68e2462635_ln4-2-helm-mask-extender-grey-fade-p-500.png 500w, https://cdn.prod.website-files.com/67b5a02dc5d338960b17a7e9/67e41c00f127bc68e2462635_ln4-2-helm-mask-extender-grey-fade.png 669w"
                             alt="" class="helmet-grid-extender-img" /><img
-                            src="https://cdn.prod.website-files.com/67b5a02dc5d338960b17a7e9/67e41235ad69136bdc861b67_ln4-2-helm-mask-extender-lime-fade.png"
+                            src="/images/helm-mask-extender-blue-fade.png"
                             loading="lazy" sizes="100vw"
-                            srcset="https://cdn.prod.website-files.com/67b5a02dc5d338960b17a7e9/67e41235ad69136bdc861b67_ln4-2-helm-mask-extender-lime-fade-p-500.png 500w, https://cdn.prod.website-files.com/67b5a02dc5d338960b17a7e9/67e41235ad69136bdc861b67_ln4-2-helm-mask-extender-lime-fade.png 669w"
+                            srcset="/images/helm-mask-extender-blue-fade.png 500w, /images/helm-mask-extender-blue-fade.png 669w"
                             alt="" class="helmet-grid-extender-img is-overlay" /></div>
                       </div>
                     </div>
@@ -3015,9 +3040,9 @@ _iub.csConfiguration = {"lang":"en","preferenceCookie":{"expireAfter":180},"site
                             loading="lazy" sizes="100vw"
                             srcset="https://cdn.prod.website-files.com/67b5a02dc5d338960b17a7e9/67e41c00f127bc68e2462635_ln4-2-helm-mask-extender-grey-fade-p-500.png 500w, https://cdn.prod.website-files.com/67b5a02dc5d338960b17a7e9/67e41c00f127bc68e2462635_ln4-2-helm-mask-extender-grey-fade.png 669w"
                             alt="" class="helmet-grid-extender-img" /><img
-                            src="https://cdn.prod.website-files.com/67b5a02dc5d338960b17a7e9/67e41235ad69136bdc861b67_ln4-2-helm-mask-extender-lime-fade.png"
+                            src="/images/helm-mask-extender-blue-fade.png"
                             loading="lazy" sizes="100vw"
-                            srcset="https://cdn.prod.website-files.com/67b5a02dc5d338960b17a7e9/67e41235ad69136bdc861b67_ln4-2-helm-mask-extender-lime-fade-p-500.png 500w, https://cdn.prod.website-files.com/67b5a02dc5d338960b17a7e9/67e41235ad69136bdc861b67_ln4-2-helm-mask-extender-lime-fade.png 669w"
+                            srcset="/images/helm-mask-extender-blue-fade.png 500w, /images/helm-mask-extender-blue-fade.png 669w"
                             alt="" class="helmet-grid-extender-img is-overlay" /></div>
                       </div>
                     </div>
@@ -3068,9 +3093,9 @@ _iub.csConfiguration = {"lang":"en","preferenceCookie":{"expireAfter":180},"site
                             loading="lazy" sizes="100vw"
                             srcset="https://cdn.prod.website-files.com/67b5a02dc5d338960b17a7e9/67e41c00f127bc68e2462635_ln4-2-helm-mask-extender-grey-fade-p-500.png 500w, https://cdn.prod.website-files.com/67b5a02dc5d338960b17a7e9/67e41c00f127bc68e2462635_ln4-2-helm-mask-extender-grey-fade.png 669w"
                             alt="" class="helmet-grid-extender-img" /><img
-                            src="https://cdn.prod.website-files.com/67b5a02dc5d338960b17a7e9/67e41235ad69136bdc861b67_ln4-2-helm-mask-extender-lime-fade.png"
+                            src="/images/helm-mask-extender-blue-fade.png"
                             loading="lazy" sizes="100vw"
-                            srcset="https://cdn.prod.website-files.com/67b5a02dc5d338960b17a7e9/67e41235ad69136bdc861b67_ln4-2-helm-mask-extender-lime-fade-p-500.png 500w, https://cdn.prod.website-files.com/67b5a02dc5d338960b17a7e9/67e41235ad69136bdc861b67_ln4-2-helm-mask-extender-lime-fade.png 669w"
+                            srcset="/images/helm-mask-extender-blue-fade.png 500w, /images/helm-mask-extender-blue-fade.png 669w"
                             alt="" class="helmet-grid-extender-img is-overlay" /></div>
                       </div>
                     </div>
@@ -3121,9 +3146,9 @@ _iub.csConfiguration = {"lang":"en","preferenceCookie":{"expireAfter":180},"site
                             loading="lazy" sizes="100vw"
                             srcset="https://cdn.prod.website-files.com/67b5a02dc5d338960b17a7e9/67e41c00f127bc68e2462635_ln4-2-helm-mask-extender-grey-fade-p-500.png 500w, https://cdn.prod.website-files.com/67b5a02dc5d338960b17a7e9/67e41c00f127bc68e2462635_ln4-2-helm-mask-extender-grey-fade.png 669w"
                             alt="" class="helmet-grid-extender-img" /><img
-                            src="https://cdn.prod.website-files.com/67b5a02dc5d338960b17a7e9/67e41235ad69136bdc861b67_ln4-2-helm-mask-extender-lime-fade.png"
+                            src="/images/helm-mask-extender-blue-fade.png"
                             loading="lazy" sizes="100vw"
-                            srcset="https://cdn.prod.website-files.com/67b5a02dc5d338960b17a7e9/67e41235ad69136bdc861b67_ln4-2-helm-mask-extender-lime-fade-p-500.png 500w, https://cdn.prod.website-files.com/67b5a02dc5d338960b17a7e9/67e41235ad69136bdc861b67_ln4-2-helm-mask-extender-lime-fade.png 669w"
+                            srcset="/images/helm-mask-extender-blue-fade.png 500w, /images/helm-mask-extender-blue-fade.png 669w"
                             alt="" class="helmet-grid-extender-img is-overlay" /></div>
                       </div>
                     </div>
@@ -3174,9 +3199,9 @@ _iub.csConfiguration = {"lang":"en","preferenceCookie":{"expireAfter":180},"site
                             loading="lazy" sizes="100vw"
                             srcset="https://cdn.prod.website-files.com/67b5a02dc5d338960b17a7e9/67e41c00f127bc68e2462635_ln4-2-helm-mask-extender-grey-fade-p-500.png 500w, https://cdn.prod.website-files.com/67b5a02dc5d338960b17a7e9/67e41c00f127bc68e2462635_ln4-2-helm-mask-extender-grey-fade.png 669w"
                             alt="" class="helmet-grid-extender-img" /><img
-                            src="https://cdn.prod.website-files.com/67b5a02dc5d338960b17a7e9/67e41235ad69136bdc861b67_ln4-2-helm-mask-extender-lime-fade.png"
+                            src="/images/helm-mask-extender-blue-fade.png"
                             loading="lazy" sizes="100vw"
-                            srcset="https://cdn.prod.website-files.com/67b5a02dc5d338960b17a7e9/67e41235ad69136bdc861b67_ln4-2-helm-mask-extender-lime-fade-p-500.png 500w, https://cdn.prod.website-files.com/67b5a02dc5d338960b17a7e9/67e41235ad69136bdc861b67_ln4-2-helm-mask-extender-lime-fade.png 669w"
+                            srcset="/images/helm-mask-extender-blue-fade.png 500w, /images/helm-mask-extender-blue-fade.png 669w"
                             alt="" class="helmet-grid-extender-img is-overlay" /></div>
                       </div>
                     </div>
@@ -3454,7 +3479,7 @@ _iub.csConfiguration = {"lang":"en","preferenceCookie":{"expireAfter":180},"site
               </div>
             </div>
             <div class="home-collab-rive-w is-stack-brush" aria-hidden="true">
-              <img src="/images/stack-lime-brush.png" alt="" class="home-stack-brush-img" loading="lazy" />
+              <img src="/images/stack-lime-brush.png?v=blue2" alt="" class="home-stack-brush-img" loading="lazy" />
             </div>
           </div>
           <div class="spacer _20rem tablet-reduce"></div>

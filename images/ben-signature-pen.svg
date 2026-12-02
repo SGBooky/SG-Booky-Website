@@ -24,9 +24,9 @@
   <image class="sig-final" href="/images/ben-signature-lime@4x.png" width="1512" height="740"
          opacity="0"/>
   <g id="penTip" opacity="0" filter="url(#penGlow)">
-    <circle r="34.35" fill="#d2ff00" fill-opacity="0.28"
+    <circle r="34.35" fill="#3db4ff" fill-opacity="0.28"
             cx="182.0" cy="242.0"/>
-    <circle r="22.16" fill="#d2ff00"
+    <circle r="22.16" fill="#3db4ff"
             cx="182.0" cy="242.0"/>
   </g>
 </svg>

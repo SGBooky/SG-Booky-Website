@@ -5,7 +5,7 @@
   if (window.__benSignatureDrawModule) return;
   window.__benSignatureDrawModule = true;
 
-  var SIG_URL = "/images/ben-signature-lime@4x.png";
+  var SIG_URL = "/images/ben-signature-lime@4x.png?v=blue2";
   var ORDER_URL = "/images/ben-signature-preview-order.png";
   var W = 1512;
   var H = 740;
