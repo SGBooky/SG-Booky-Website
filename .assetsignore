@@ -1,0 +1,24 @@
+# Cloudflare Workers uploads everything under assets.directory (".").
+# Pages used to skip these automatically; Workers does not.
+.git
+.git/**
+node_modules
+node_modules/**
+.wrangler
+.wrangler/**
+.DS_Store
+.env
+.env*
+.npmrc
+wrangler.jsonc
+package.json
+package-lock.json
+.gitignore
+.assetsignore
+README.md
+*.bak
+*.bak2
+*.bak3
+_tmp_*.py
+.claude
+.claude/**
