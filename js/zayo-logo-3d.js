@@ -4,9 +4,15 @@
  *
  * Home:   #zayo-logo-3d
  * On-track panels: canvas[data-logo-3d="zayo"|"chattie"]
+ *
+ * Taxi only reloads scripts with data-taxi-reload, and ES modules won't re-run anyway.
+ * We watch [data-taxi] for swapped-in canvases and boot any that aren't inited yet.
  */
 import * as THREE from "three";
 import { SVGLoader } from "three/addons/loaders/SVGLoader.js";
+
+/** @type {WeakSet<HTMLCanvasElement>} */
+const initedCanvases = new WeakSet();
 
 /** @typedef {{ svg: string, fallback: string, color: number, fill: number, alt: string, invertFallback?: boolean }} LogoPreset */
 
@@ -408,9 +414,9 @@ function resolvePreset(canvas) {
 }
 
 /**
- * @returns {void}
+ * @returns {HTMLCanvasElement[]}
  */
-function boot() {
+function collectCanvases() {
   /** @type {HTMLCanvasElement[]} */
   const canvases = [];
   const home = document.querySelector("#zayo-logo-3d");
@@ -420,10 +426,28 @@ function boot() {
       canvases.push(el);
     }
   });
+  return canvases;
+}
 
-  for (const canvas of canvases) {
+/**
+ * @param {Node} node
+ * @returns {boolean}
+ */
+function nodeHasLogoCanvas(node) {
+  if (!(node instanceof Element)) return false;
+  if (node instanceof HTMLCanvasElement && resolvePreset(node)) return true;
+  return Boolean(node.querySelector?.("#zayo-logo-3d, canvas[data-logo-3d]"));
+}
+
+/**
+ * @returns {void}
+ */
+function boot() {
+  for (const canvas of collectCanvases()) {
+    if (initedCanvases.has(canvas)) continue;
     const preset = resolvePreset(canvas);
     if (!preset) continue;
+    initedCanvases.add(canvas);
     void initScene(canvas, preset).catch((err) => {
       console.warn("[logo-3d] init failed", preset.alt, err);
       const host = canvas.parentElement;
@@ -432,8 +456,53 @@ function boot() {
   }
 }
 
-if (document.readyState === "loading") {
-  document.addEventListener("DOMContentLoaded", boot, { once: true });
-} else {
+/**
+ * Re-run boot when Taxi (or anything else) injects new logo canvases.
+ * @returns {void}
+ */
+function bindNavigationReboot() {
+  const root = document.querySelector("[data-taxi]") || document.documentElement;
+  let scheduled = 0;
+
+  /**
+   * @returns {void}
+   */
+  function scheduleBoot() {
+    if (scheduled) return;
+    scheduled = window.requestAnimationFrame(() => {
+      scheduled = 0;
+      boot();
+    });
+  }
+
+  const mo = new MutationObserver((mutations) => {
+    for (const mutation of mutations) {
+      for (const node of mutation.addedNodes) {
+        if (nodeHasLogoCanvas(node)) {
+          scheduleBoot();
+          return;
+        }
+      }
+    }
+  });
+  mo.observe(root, { childList: true, subtree: true });
+
+  // BFCache / back-forward can restore a view without a full reload.
+  window.addEventListener("pageshow", (event) => {
+    if (event.persisted) scheduleBoot();
+  });
+}
+
+/**
+ * @returns {void}
+ */
+function start() {
   boot();
+  bindNavigationReboot();
+}
+
+if (document.readyState === "loading") {
+  document.addEventListener("DOMContentLoaded", start, { once: true });
+} else {
+  start();
 }
