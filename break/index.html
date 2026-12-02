@@ -1371,37 +1371,52 @@ _iub.csConfiguration = {"lang":"en","preferenceCookie":{"expireAfter":180},"site
           pointer-events: none;
           user-select: none;
         }
+
         canvas.ben-signature-draw.is-footer {
           width: 100%;
           max-width: none;
         }
+
+        /* Footer signature hero — no helmet person */
         .footer-bg-helmet-w .footer-bg-img {
           display: none !important;
         }
+
         .footer-bg-helmet-w {
           align-items: center;
           inset: 0;
           pointer-events: none;
         }
+
         .footer-bg-helmet-layout {
           width: 100%;
           height: 100%;
           align-items: center;
           justify-content: center;
         }
-        .footer-links-w { pointer-events: none; }
-        .footer-links-w a { pointer-events: auto; }
+
+        /* Footer link columns sit above the statement — don't steal CTA clicks */
+        .footer-links-w {
+          pointer-events: none;
+        }
+
+        .footer-links-w a {
+          pointer-events: auto;
+        }
+
         .footer-statement-w {
           inset: 6rem 0% auto;
           z-index: 30;
           pointer-events: none;
         }
+
         .footer-statement-layout {
           width: min(56rem, 78vw);
           align-items: center;
           gap: 0.5rem;
           pointer-events: none;
         }
+
         .footer-bg-bottom-btn-w {
           position: relative;
           bottom: auto;
@@ -1409,14 +1424,23 @@ _iub.csConfiguration = {"lang":"en","preferenceCookie":{"expireAfter":180},"site
           z-index: 40;
           pointer-events: auto;
         }
+
         .footer-bg-bottom-btn-w a,
         .footer-statement-layout .footer-bg-bottom-btn-w,
         .footer-statement-layout .footer-bg-bottom-btn-w a {
           pointer-events: auto !important;
           cursor: pointer;
         }
-        .footer-bg-bottom-btn-w .btn-w { align-items: center; }
-        .footer-bg-bottom-btn-w .btn-inner { align-items: center; }
+
+        /* Business Enquiries — plain label, copy + Copied */
+        .footer-bg-bottom-btn-w .btn-w {
+          align-items: center;
+        }
+
+        .footer-bg-bottom-btn-w .btn-inner {
+          align-items: center;
+        }
+
         .footer-bg-bottom-btn-w .btn-inner-text-w {
           position: relative;
           display: flex;
@@ -1425,6 +1449,7 @@ _iub.csConfiguration = {"lang":"en","preferenceCookie":{"expireAfter":180},"site
           min-width: 11rem;
           min-height: 1.2rem;
         }
+
         .footer-bg-bottom-btn-w .btn-text {
           text-shadow: none !important;
           transform: none !important;
@@ -1432,6 +1457,7 @@ _iub.csConfiguration = {"lang":"en","preferenceCookie":{"expireAfter":180},"site
           display: flex;
           align-items: center;
         }
+
         .footer-bg-bottom-btn-w .btn-copy-feedback {
           position: absolute;
           inset: 0;
@@ -1448,8 +1474,15 @@ _iub.csConfiguration = {"lang":"en","preferenceCookie":{"expireAfter":180},"site
           pointer-events: none;
           white-space: nowrap;
         }
-        .footer-bg-bottom-btn-w a.is-email-copied .btn-text { opacity: 0; }
-        .footer-bg-bottom-btn-w a.is-email-copied .btn-copy-feedback { display: flex; }
+
+        .footer-bg-bottom-btn-w a.is-email-copied .btn-text {
+          opacity: 0;
+        }
+
+        .footer-bg-bottom-btn-w a.is-email-copied .btn-copy-feedback {
+          display: flex;
+        }
+
         .footer-rive-w {
           position: relative;
           top: auto;
@@ -1460,19 +1493,25 @@ _iub.csConfiguration = {"lang":"en","preferenceCookie":{"expireAfter":180},"site
           pointer-events: none;
           overflow: visible;
         }
-        .footer-rive-w .image.is-footer-rive { display: none !important; }
+
+        .footer-rive-w .image.is-footer-rive {
+          display: none !important;
+        }
+
         .footer-rive-w .marquee-gl-rive-w,
         .footer-rive-w .ben-signature-scroll-w {
           position: relative;
           width: 100%;
           height: 100%;
         }
+
         canvas.ben-signature-draw.is-footer {
           width: 100%;
           max-width: none;
           height: 100%;
           display: block;
         }
+
         .text-impact-sm-mona.footer {
           text-transform: uppercase;
           letter-spacing: -0.02em;
@@ -1480,32 +1519,41 @@ _iub.csConfiguration = {"lang":"en","preferenceCookie":{"expireAfter":180},"site
           line-height: 0.95;
           max-width: 18ch;
           margin: 0 auto;
-          text-align: center;
         }
+
         .footer-links-w {
           margin-bottom: 10rem;
           z-index: 7;
         }
+
         @media screen and (max-width: 991px) {
           .footer-statement-w {
             inset: auto;
             position: relative;
             margin-top: 2rem;
           }
+
           .footer-rive-w {
             width: min(28rem, 86vw);
           }
+
           .footer-bg-bottom-btn-w {
             margin-top: 1rem;
             margin-bottom: 1rem;
           }
+
           .footer-links-w {
             margin-bottom: 5rem;
           }
         }
+
         @media screen and (max-width: 767px) {
           .footer-rive-w {
             width: min(22rem, 88vw);
+          }
+
+          .text-impact-sm-mona.footer {
+            font-size: 2.2rem;
           }
         }
 .socials-hobby-img {

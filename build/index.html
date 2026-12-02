@@ -1193,13 +1193,18 @@ _iub.csConfiguration = {"lang":"en","preferenceCookie":{"expireAfter":180},"site
           background-color: var(--color--black);
         }
 
-        /* on-track footer: black continuum above card, dark-green notched card like home */
+        /* on-track footer: black notched card + keep wavy pattern */
         .taxi-w.on-track [data-footer-theme="black"] {
           background-color: var(--color--black);
         }
 
         .taxi-w.on-track [data-footer-theme="black"] .footer-layout-clip {
-          background-color: var(--color--dark-green);
+          background-color: #121212;
+        }
+
+        .taxi-w.on-track [data-footer-theme="black"] .footer-bg-pattern-w {
+          opacity: 0.22;
+          z-index: 0;
         }
 
 
